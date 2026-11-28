@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="description" content="Дмитрий Давыдов — Telegram." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Дмитрий Давыдов</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08080a;
+        --ink: #f6f4ef;
+        --muted: rgba(246, 244, 239, 0.66);
+        --bg-image: none;
+        --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI",
+          system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      /* Background image + readability overlay. */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: var(--bg-image);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transform: scale(1.02);
+        transition: opacity 1.4s var(--ease), transform 2.4s var(--ease);
+      }
+
+      body.has-bg::before {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      body.has-bg::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 44%, rgba(6, 6, 8, 0.12) 0%, rgba(6, 6, 8, 0.52) 88%),
+          linear-gradient(180deg, rgba(6, 6, 8, 0.18) 0%, rgba(6, 6, 8, 0.42) 100%);
+      }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding:
+          max(1.75rem, env(safe-area-inset-top))
+          max(1.5rem, env(safe-area-inset-right))
+          max(1.75rem, env(safe-area-inset-bottom))
+          max(1.5rem, env(safe-area-inset-left));
+        text-align: center;
+      }
+
+      .name {
+        margin: 0;
+        max-width: 18ch;
+        width: 100%;
+        font-size: clamp(2.25rem, 8.6vw, 7.5rem);
+        font-weight: 300;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        color: var(--ink);
+        text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
+        animation: rise 1s var(--ease) both;
+      }
+
+      .telegram {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+        margin-top: clamp(1.75rem, 4.5vh, 3rem);
+        padding: 0.6rem 0.15rem;
+        color: var(--muted);
+        font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+        font-weight: 400;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        text-decoration: none;
+        position: relative;
+        transition: color 0.4s var(--ease), letter-spacing 0.4s var(--ease);
+        animation: rise 1s 0.14s var(--ease) both;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .telegram__arrow {
+        font-size: 0.95em;
+        line-height: 1;
+        transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+        opacity: 0.75;
+      }
+
+      .telegram::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.3;
+        transform: scaleX(0.36);
+        transform-origin: center;
+        transition: transform 0.5s var(--ease), opacity 0.4s var(--ease);
+      }
+
+      .telegram:hover,
+      .telegram:focus-visible {
+        color: var(--ink);
+        letter-spacing: 0.28em;
+      }
+
+      .telegram:hover::after,
+      .telegram:focus-visible::after {
+        transform: scaleX(1);
+        opacity: 0.85;
+      }
+
+      .telegram:hover .telegram__arrow,
+      .telegram:focus-visible .telegram__arrow {
+        transform: translate(0.18em, -0.18em);
+        opacity: 1;
+      }
+
+      .telegram:focus-visible {
+        outline: 1px solid rgba(246, 244, 239, 0.7);
+        outline-offset: 0.5rem;
+        border-radius: 2px;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(1.1rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .name {
+          max-width: 100%;
+          line-height: 1.06;
+          letter-spacing: -0.025em;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-delay: 0ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <h1 class="name" id="name">Дмитрий Давыдов</h1>
+      <a
+        class="telegram"
+        id="telegram"
+        href="https://t.me/+jAjso927D9ZkYWZi"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Telegram-канал Дмитрия Давыдова"
+      >
+        <span>Telegram</span>
+        <span class="telegram__arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </main>
+
+    <script>
+      /* ==========================================================
+         НАСТРОЙКИ САЙТА — меняйте только эти три значения.
+         ========================================================== */
+
+      const NAME = "Дмитрий Давыдов";
+
+      const TELEGRAM_URL = "https://t.me/+jAjso927D9ZkYWZi";
+
+      // Прямая ссылка на изображение. Оставьте "" для тёмного фона.
+      const BACKGROUND_URL = "https://file.garden/atDNoqj9Xr_pDZ7l/newbg.png";
+
+      /* ==========================================================
+         Ниже — логика страницы, её менять не нужно.
+         ========================================================== */
+
+      document.title = NAME;
+
+      const nameEl = document.getElementById("name");
+      const telegramEl = document.getElementById("telegram");
+      const descriptionEl = document.querySelector('meta[name="description"]');
+
+      nameEl.textContent = NAME;
+      descriptionEl.setAttribute("content", NAME + " — Telegram.");
+
+      if (TELEGRAM_URL.trim()) {
+        telegramEl.href = TELEGRAM_URL.trim();
+      } else {
+        telegramEl.hidden = true;
+      }
+
+      const background = BACKGROUND_URL.trim();
+
+      if (!background) {
+        document.body.classList.add("no-bg");
+      } else {
+        const preload = new Image();
+        preload.onload = () => {
+          document.documentElement.style.setProperty(
+            "--bg-image",
+            'url("' + background.replace(/"/g, "%22") + '")',
+          );
+          document.body.classList.add("has-bg");
+        };
+        preload.onerror = () => {
+          document.body.classList.add("no-bg");
+        };
+        preload.src = background;
+      }
+    </script>
+  </body>
+</html>

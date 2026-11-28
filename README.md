@@ -15,6 +15,25 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
 
+## Landing page (`/`)
+
+The domain root is a standalone, dependency-free landing page: the name and a single
+Telegram link. Its source is `landing/index.html`; the build copies it verbatim to
+`dist/index.html`. It is not processed by Vite, so it can be opened locally as-is.
+
+All content and background settings live in one clearly marked block near the bottom of
+`landing/index.html`:
+
+| Variable | Purpose |
+| --- | --- |
+| `NAME` | Displayed name and document title |
+| `TELEGRAM_URL` | Destination of the Telegram link |
+| `BACKGROUND_URL` | Direct image URL used as a full-screen cover background; leave empty for a solid dark background |
+
+The React portfolio now lives at `/portfolio` (the build generates
+`dist/portfolio/index.html`); its routes and links are prefixed with that basename. The
+architecture is described under [Deployment](#deployment).
+
 ## iPad dashboard (`/pageforipad`)
 
 A lightweight, iPad-first dashboard: a large clock, a Google Calendar month view with
@@ -65,10 +84,12 @@ npm run dev   # http://localhost:5173/pageforipad
 ### Deployment
 
 `.github/workflows/deploy.yml` builds the project and publishes `dist/` with GitHub Pages.
-The build also mirrors `index.html` to `pageforipad/index.html` and to `404.html`, so the
-deep link `/pageforipad` resolves on GitHub Pages, which serves static files only.
-`public/CNAME` pins the custom domain `dmitriicreativit.space`, which is where the site
-is publicly served (`https://tomhihihiltoners.github.io` redirects to it).
+The build mirrors the React `index.html` to `portfolio/index.html`, `pageforipad/index.html`
+and `nika/index.html`, and to `404.html`, so deep links resolve on GitHub Pages, which
+serves static files only. Afterwards `landing/index.html` is copied over the root
+`dist/index.html`, making the minimal landing page the domain root. `public/CNAME` pins
+the custom domain `dmitriicreativit.space`, which is where the site is publicly served
+(`https://tomhihihiltoners.github.io` redirects to it).
 
 ### Location
 
