@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { Artwork, ArtworkInput, ArtworkImage } from "@/lib/types";
 
 type Draft = {
@@ -31,6 +32,23 @@ const blankDraft: Draft = {
   images: [],
 };
 const months = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+
+async function readApiResponse(response: Response): Promise<Record<string, unknown>> {
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    throw new Error(`Сервер вернул некорректный ответ (HTTP ${response.status}).`);
+  }
+  if (!body || typeof body !== "object") {
+    throw new Error(`Сервер вернул некорректный ответ (HTTP ${response.status}).`);
+  }
+  const result = body as Record<string, unknown>;
+  if (!response.ok) {
+    throw new Error(typeof result.error === "string" ? result.error : `Ошибка сервера (HTTP ${response.status}).`);
+  }
+  return result;
+}
 
 export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
   const router = useRouter();
@@ -78,17 +96,39 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
       return;
     }
     setError("");
+    setSuccess("");
     setUploading(true);
     try {
-      const uploads = await Promise.all(files.map(async (file) => {
-        const formData = new FormData();
-        formData.set("file", file);
-        const response = await fetch("/api/admin/upload", { method: "POST", body: formData });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || `Не удалось загрузить ${file.name}.`);
-        return { image_url: result.image_url as string, storage_path: result.storage_path as string, alt_text: "", sort_order: 0 };
+      const results = await Promise.allSettled(files.map(async (file) => {
+        const response = await fetch("/api/admin/upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contentType: file.type, size: file.size }),
+        });
+        const result = await readApiResponse(response);
+        if (typeof result.token !== "string" || typeof result.storage_path !== "string" || typeof result.image_url !== "string") {
+          throw new Error("Сервер не выдал данные для загрузки фотографии.");
+        }
+
+        const supabase = await createSupabaseBrowserClient();
+        const { error: uploadError } = await supabase.storage.from("artwork-images").uploadToSignedUrl(
+          result.storage_path,
+          result.token,
+          file,
+          { contentType: file.type, cacheControl: "31536000" },
+        );
+        if (uploadError) throw new Error(uploadError.message);
+        return { image_url: result.image_url, storage_path: result.storage_path, alt_text: "", sort_order: 0 };
       }));
-      setDraft((current) => ({ ...current, images: [...current.images, ...uploads].map((image, index) => ({ ...image, sort_order: index })) }));
+      const uploads = results.flatMap((result) => result.status === "fulfilled" ? [result.value] : []);
+      if (uploads.length) {
+        setDraft((current) => ({ ...current, images: [...current.images, ...uploads].map((image, index) => ({ ...image, sort_order: index })) }));
+      }
+      const failures = results.flatMap((result, index) => result.status === "rejected"
+        ? [`${files[index].name}: ${result.reason instanceof Error ? result.reason.message : "не удалось загрузить."}`]
+        : []);
+      if (failures.length) setError(failures.join(" "));
+      else setSuccess(uploads.length === 1 ? "Фотография загружена. Не забудьте сохранить работу." : "Фотографии загружены. Не забудьте сохранить работу.");
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : "Не удалось загрузить фотографии.");
     } finally {
@@ -98,6 +138,7 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
 
   function addImageFromUrl() {
     setError("");
+    setSuccess("");
     if (uploading || saving) return;
     if (draft.images.length >= 20) {
       setError("К одной работе можно добавить не более 20 изображений.");
@@ -158,10 +199,9 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Не удалось сохранить работу.");
+      const result = await readApiResponse(response);
       if (!artworkId && result.id) {
-        router.replace(`/admin/${result.id}`);
+        router.replace(`/admin/${String(result.id)}`);
         return;
       }
       setSuccess("Изменения сохранены.");
