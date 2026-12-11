@@ -4,8 +4,13 @@ import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 export async function createSupabaseServerClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_URL;
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_ANON_KEY ??
+    process.env.NEXT_PUBLIC_EXHIBITION_SUPABASE_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return null;
 
   const cookieStore = await cookies();
@@ -29,8 +34,13 @@ export async function createSupabaseServerClient() {
 }
 
 export function createSupabaseAdminClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_SERVICE_ROLE_KEY ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_SECRET_KEY;
   if (!url || !key) return null;
   return createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },

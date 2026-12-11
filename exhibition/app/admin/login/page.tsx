@@ -19,7 +19,7 @@ export default function AdminLoginPage() {
     setError("");
     setLoading(true);
     try {
-      const supabase = createSupabaseBrowserClient();
+      const supabase = await createSupabaseBrowserClient();
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
       if (authError) throw authError;
       const next = new URLSearchParams(window.location.search).get("next");

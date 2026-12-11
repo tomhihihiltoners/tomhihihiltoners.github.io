@@ -5,8 +5,13 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith("/admin") || pathname === "/admin/login") return NextResponse.next();
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_URL;
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+    process.env.EXHIBITION_SUPABASE_SUPABASE_ANON_KEY ??
+    process.env.NEXT_PUBLIC_EXHIBITION_SUPABASE_SUPABASE_PUBLISHABLE_KEY;
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const loginUrl = new URL("/admin/login", request.url);
   if (!url || !key || !adminEmail) {

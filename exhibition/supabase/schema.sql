@@ -31,6 +31,7 @@ create index if not exists artwork_images_artwork_order_idx
 
 -- A published row is public, but its Telegram delivery destination is not.
 revoke select on public.artworks from anon, authenticated;
+revoke select (telegram_chat_id) on public.artworks from anon, authenticated;
 grant select (
   id, slug, title, artist_name, created_month, created_year,
   commentary, telegram_url, published, created_at
@@ -67,30 +68,3 @@ values (
 on conflict (id) do update
 set public = true, file_size_limit = 15728640,
     allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-
--- Example records for a first deployment. Replace them with the exhibition's content.
-insert into public.artworks
-  (slug, title, artist_name, created_month, created_year, commentary, telegram_url, telegram_chat_id, published)
-values
-  ('posledniy-svet', 'Последний свет', 'Анна Волкова', 9, 2024,
-   'Свет задержался на стене всего на несколько минут. Я хотела сохранить не комнату, а ощущение, что в ней кто-то только что был.',
-   'https://t.me/', 'REPLACE_WITH_TELEGRAM_CHAT_ID', true),
-  ('bereg-tishiny', 'Берег тишины', 'Михаил Сергеев', 6, 2023,
-   'На севере тишина не пустая — она наполнена ветром, водой и расстоянием. Этот кадр стал для меня способом остаться там чуть дольше.',
-   'https://t.me/', 'REPLACE_WITH_TELEGRAM_CHAT_ID', true),
-  ('mezhdu-dnyami', 'Между днями', 'Елена Миронова', 2, 2025,
-   'Серия о коротких промежутках времени, которые обычно не замечаешь. В них больше правды, чем в больших событиях.',
-   'https://t.me/', 'REPLACE_WITH_TELEGRAM_CHAT_ID', true)
-on conflict (slug) do nothing;
-
-insert into public.artwork_images (artwork_id, image_url, alt_text, sort_order)
-select artworks.id, seed.image_url, seed.alt_text, 0
-from (values
-  ('posledniy-svet', 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85', 'Сумеречный пейзаж у воды'),
-  ('bereg-tishiny', 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1800&q=85', 'Тихий берег и туман'),
-  ('mezhdu-dnyami', 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85', 'Море в рассеянном свете')
-) as seed(slug, image_url, alt_text)
-join public.artworks on artworks.slug = seed.slug
-where not exists (
-  select 1 from public.artwork_images where artwork_images.artwork_id = artworks.id
-);

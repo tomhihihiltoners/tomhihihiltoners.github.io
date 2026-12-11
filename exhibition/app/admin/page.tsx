@@ -29,7 +29,7 @@ export default function AdminDashboard() {
   useEffect(() => { void load(); }, [load]);
 
   async function signOut() {
-    const supabase = createSupabaseBrowserClient();
+    const supabase = await createSupabaseBrowserClient();
     await supabase.auth.signOut();
     window.location.assign("/admin/login");
   }
