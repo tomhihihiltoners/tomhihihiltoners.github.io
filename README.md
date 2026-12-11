@@ -17,9 +17,10 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Landing page (`/`)
 
-The domain root is a standalone, dependency-free landing page: the name and a single
-Telegram link. Its source is `landing/index.html`; the build copies it verbatim to
-`dist/index.html`. It is not processed by Vite, so it can be opened locally as-is.
+The domain root is a standalone, dependency-free landing page: the name, Telegram link
+and a link to the photography exhibition. Its source is `landing/index.html`; the build
+copies it verbatim to `dist/index.html`. It is not processed by Vite, so it can be opened
+locally as-is.
 
 All content and background settings live in one clearly marked block near the bottom of
 `landing/index.html`:
@@ -33,6 +34,25 @@ All content and background settings live in one clearly marked block near the bo
 The React portfolio now lives at `/portfolio` (the build generates
 `dist/portfolio/index.html`); its routes and links are prefixed with that basename. The
 architecture is described under [Deployment](#deployment).
+
+## Photography exhibition subdomain
+
+The Next.js exhibition application lives in `exhibition/` and is deployed separately
+from GitHub Pages. Configure a Vercel project connected to this repository with
+**Root Directory** set to `exhibition`. Vercel builds and serves the Next.js routes and
+API; the GitHub Pages workflow continues to build the Vite website from the repository
+root.
+
+Add `exhibition.dmitriicreativit.space` as a custom domain to the Vercel project and
+create the DNS record Vercel specifies for that subdomain. Leave the existing apex
+domain records for GitHub Pages unchanged. The landing-page link is already set to this
+subdomain.
+
+In the Vercel project settings, add the variables listed in `exhibition/.env.example`.
+Run `exhibition/supabase/schema.sql` in the Supabase SQL Editor, create the administrator
+account, configure the Telegram bot and set `NEXT_PUBLIC_SITE_URL` to
+`https://exhibition.dmitriicreativit.space`. Never put Supabase Service Role or Telegram
+bot credentials in `NEXT_PUBLIC_*` variables.
 
 ## iPad dashboard (`/pageforipad`)
 
