@@ -38,6 +38,7 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
   const [loading, setLoading] = useState(!!artworkId);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -72,6 +73,10 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
     if (!files.length) return;
+    if (draft.images.length + files.length > 20) {
+      setError("К одной работе можно добавить не более 20 изображений.");
+      return;
+    }
     setError("");
     setUploading(true);
     try {
@@ -89,6 +94,38 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
     } finally {
       setUploading(false);
     }
+  }
+
+  function addImageFromUrl() {
+    setError("");
+    if (uploading || saving) return;
+    if (draft.images.length >= 20) {
+      setError("К одной работе можно добавить не более 20 изображений.");
+      return;
+    }
+
+    let url: URL;
+    try {
+      url = new URL(imageUrl.trim());
+    } catch {
+      setError("Введите прямую HTTPS-ссылку на изображение.");
+      return;
+    }
+    if (url.protocol !== "https:" || !url.hostname || url.username || url.password) {
+      setError("Введите прямую HTTPS-ссылку на изображение.");
+      return;
+    }
+
+    setDraft((current) => ({
+      ...current,
+      images: [...current.images, {
+        image_url: url.toString(),
+        storage_path: null,
+        alt_text: "",
+        sort_order: current.images.length,
+      }],
+    }));
+    setImageUrl("");
   }
 
   function setImageAlt(index: number, alt_text: string) {
@@ -185,8 +222,37 @@ export default function ArtworkEditor({ artworkId }: { artworkId?: string }) {
           </section>
 
           <section className="editor-section">
-            <div className="editor-section-heading"><div><h2>Фотографии</h2><p>До 20 изображений · JPG, PNG, WebP или AVIF · до 15 МБ каждое</p></div>
-              <label className={`upload-button ${uploading ? "disabled" : ""}`}>{uploading ? "Загрузка…" : "＋ Загрузить"}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading} onChange={(event) => void uploadFiles(event)} /></label>
+            <div className="editor-section-heading"><div><h2>Фотографии</h2><p>До 20 изображений · для файлов: JPG, PNG, WebP или AVIF, до 15 МБ каждое</p></div>
+              <label className={`upload-button ${uploading || saving ? "disabled" : ""}`}>{uploading ? "Загрузка…" : "＋ Загрузить"}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={uploading || saving} onChange={(event) => void uploadFiles(event)} /></label>
+            </div>
+            <div className="image-url-entry">
+              <label htmlFor="image-url">Или добавьте по ссылке
+                <span>Прямая публичная HTTPS-ссылка; внешний сайт будет отдавать фото посетителям</span>
+                <input
+                  id="image-url"
+                  type="url"
+                  inputMode="url"
+                  maxLength={2048}
+                  value={imageUrl}
+                  placeholder="https://example.com/photo.jpg"
+                  disabled={uploading || saving || draft.images.length >= 20}
+                  onChange={(event) => setImageUrl(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      addImageFromUrl();
+                    }
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                className="admin-secondary-button image-url-button"
+                disabled={uploading || saving || draft.images.length >= 20}
+                onClick={addImageFromUrl}
+              >
+                Добавить ссылку
+              </button>
             </div>
             {draft.images.length === 0 ? <div className="upload-empty">Добавьте фотографии — они будут показаны в этом порядке.</div> : (
               <div className="editor-images">

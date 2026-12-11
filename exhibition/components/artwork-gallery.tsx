@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { ArtworkImage } from "@/lib/types";
+import { isOptimizableImageUrl } from "@/lib/image-url";
 
 export default function ArtworkGallery({ title, images }: { title: string; images: ArtworkImage[] }) {
   const [active, setActive] = useState(0);
@@ -19,6 +20,7 @@ export default function ArtworkGallery({ title, images }: { title: string; image
           height={1400}
           sizes="100vw"
           priority
+          unoptimized={!isOptimizableImageUrl(image.image_url)}
         />
         <div className="gallery-controls">
           <button type="button" onClick={() => move(-1)} aria-label="Предыдущая фотография">←</button>
@@ -37,7 +39,7 @@ export default function ArtworkGallery({ title, images }: { title: string; image
             aria-label={`Фотография ${index + 1}`}
             aria-pressed={index === active}
           >
-            <Image src={item.image_url} alt="" width={100} height={72} sizes="100px" />
+            <Image src={item.image_url} alt="" width={100} height={72} sizes="100px" unoptimized={!isOptimizableImageUrl(item.image_url)} />
           </button>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getPublishedArtworks, monthYear } from "@/lib/artworks";
+import { isOptimizableImageUrl } from "@/lib/image-url";
 
 export const revalidate = 60;
 
@@ -54,6 +55,7 @@ export default async function HomePage() {
                           sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 40vw"
                           className="artwork-image"
                           priority={index < 2}
+                          unoptimized={!isOptimizableImageUrl(cover.image_url)}
                         />
                       ) : (
                         <div className="image-placeholder">Изображение скоро появится</div>

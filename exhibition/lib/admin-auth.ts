@@ -34,6 +34,15 @@ export function slugify(value: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "fotografiya";
 }
 
+function isPublicHttpsUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 export function isValidArtworkInput(value: unknown): value is {
   title: string;
   artist_name: string;
@@ -61,7 +70,7 @@ export function isValidArtworkInput(value: unknown): value is {
   return input.images.every((item) => {
     if (!item || typeof item !== "object") return false;
     const image = item as Record<string, unknown>;
-    return typeof image.image_url === "string" && image.image_url.startsWith("https://")
+    return typeof image.image_url === "string" && image.image_url.length <= 2048 && isPublicHttpsUrl(image.image_url)
       && (image.storage_path === null || typeof image.storage_path === "string")
       && typeof image.alt_text === "string" && image.alt_text.length <= 300
       && Number.isInteger(image.sort_order) && Number(image.sort_order) >= 0;

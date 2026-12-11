@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublishedArtwork, monthYear } from "@/lib/artworks";
+import { isOptimizableImageUrl } from "@/lib/image-url";
 import ArtworkGallery from "@/components/artwork-gallery";
 import ArtistMessageForm from "@/components/artist-message-form";
 
@@ -58,6 +59,7 @@ export default async function ArtworkPage({ params }: Props) {
               height={1400}
               sizes="100vw"
               priority
+              unoptimized={!isOptimizableImageUrl(images[0].image_url)}
             />
             <figcaption>{images[0].alt_text || artwork.title}</figcaption>
           </figure>
