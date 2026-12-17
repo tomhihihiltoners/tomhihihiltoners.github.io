@@ -8,9 +8,7 @@ import { defineConfig } from 'vite';
  * real entry document. Mirror index.html into each route directory and into
  * 404.html (the SPA fallback) once the bundle has been written.
  *
- * The domain root is the static landing page (`landing/index.html`), so the
- * React portfolio is published at /portfolio. Its entry document is copied
- * before the root index.html is replaced.
+ * The exhibition is published at the root and at /exhibition for QR links.
  */
 const SPA_ROUTES = ['exhibition'];
 
