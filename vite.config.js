@@ -12,18 +12,15 @@ import { defineConfig } from 'vite';
  * React portfolio is published at /portfolio. Its entry document is copied
  * before the root index.html is replaced.
  */
-const SPA_ROUTES = ['portfolio', 'pageforipad', 'nika'];
-const LANDING_PAGE = 'landing/index.html';
+const SPA_ROUTES = ['exhibition'];
 
 function githubPagesRoutes() {
-  let root = process.cwd();
   let outDir = 'dist';
 
   return {
     name: 'github-pages-routes',
     apply: 'build',
     configResolved(config) {
-      root = config.root;
       outDir = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
@@ -42,11 +39,6 @@ function githubPagesRoutes() {
       // Keep GitHub Pages from running Jekyll over the hashed asset names.
       fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
 
-      // The root of the domain is the standalone landing page.
-      const landing = path.join(root, LANDING_PAGE);
-      if (fs.existsSync(landing)) {
-        fs.copyFileSync(landing, path.join(outDir, 'index.html'));
-      }
     },
   };
 }
