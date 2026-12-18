@@ -5,17 +5,17 @@
 :root{font-family:'DM Sans',sans-serif;color:#f5f6f2;background:#0b0d12}
 body{background:#0b0d12;color:#f5f6f2}
 .top,footer{border-color:#ffffff20}
-.eyebrow,.gallery-head i,.caption>span{color:#eaff00}
+.eyebrow,.gallery-head i,.caption>span{color:#a9c5d8}
 .intro h1,.work-info h1,.work-page>h1,.gallery-head h2,.about h2,.caption h3,.poster-number,.brand{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.015em}
 .intro h1{font-size:clamp(68px,10vw,138px);line-height:.98;font-weight:500;letter-spacing:-.025em}
-.intro h1 em{font-family:'Oswald',sans-serif;font-style:normal;color:#eaff00}
+.intro h1 em{font-family:'Oswald',sans-serif;font-style:normal;color:#a9c5d8}
 .poster-card{background:#12151b;border:1px solid #ffffff24}
-.poster-number{color:#eaff00;font-weight:500}
+.poster-number{color:#a9c5d8;font-weight:500}
 .photo{background:#111318}
 .photo img{filter:brightness(.92) contrast(1.05)}
-.open{color:#0b0d12;background:#eaff00}
-.round-link{border-color:#eaff00;color:#eaff00}
-.author-link{border-color:#eaff00;color:#eaff00}
+.open{color:#0b0d12;background:#a9c5d8}
+.round-link{border-color:#a9c5d8;color:#a9c5d8}
+.author-link{border-color:#a9c5d8;color:#a9c5d8}
 .byline{color:#d4d7cd}
 .about>p,.intro-bottom p,.caption p{color:#b4b6b0}
 
