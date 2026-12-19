@@ -4,11 +4,11 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
-  {id:'pulse',title:'Пульс большого города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',telegram:'https://t.me/vantuzphoto'},
+  {id:'pulse',title:'Пульс большого города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:'Игрался с выдержкой.',telegram:'https://t.me/vantuzphoto'},
   {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:'Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна.',telegram:'https://t.me/njka_jpg'},
-  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',telegram:'https://t.me/vantuzphoto'},
-  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',telegram:'https://t.me/vantuzphoto'},
-  {id:'bez-alternativy',title:'Без альтернативы',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',telegram:'https://t.me/vantuzphoto'},
+  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:'Искал тот самый лучик света в этой темноте.',telegram:'https://t.me/vantuzphoto'},
+  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',note:'Ловил момент тишины и спокойствия.',telegram:'https://t.me/vantuzphoto'},
+  {id:'bez-alternativy',title:'Без альтернативы',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',note:'Смотрел вдаль и пытался понять, куда двигаться дальше.',telegram:'https://t.me/vantuzphoto'},
   {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp'},
   {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp'},
   {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
