@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowUpRight, Camera } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
@@ -34,8 +34,120 @@ const posters = [
   ['11',['esli-tebya-net','vyshe-privychnogo','ozhidanie']],['12',['schaste-v-prostom']]
 ].map(([number,workIds])=>({number,workIds,works:workIds.map(id=>works.find(work=>work.id===id))}));
 
-function WorkPage({work}){const images=work.images||[work.image];return <main className="work-page"><a className="back" href="/">← Все работы</a>{images.map((image,index)=><img className="hero-image" src={image} alt={images.length>1?`${work.title} — фото ${index+1}`:work.title} key={image}/>)}<div className="work-info"><div><p className="eyebrow">РАБОТА · {work.year}</p><h1>{work.title}</h1><p className="byline">{work.author}</p>{work.note&&<p className="note">{work.note}</p>}{work.telegram&&<a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16}/></a>}</div></div></main>}
-function PosterPage({poster}){if(poster.works.length===1)return <WorkPage work={poster.works[0]}/>;return <main className="work-page"><a className="back" href="/">← К выставке</a><p className="eyebrow">ПЛАКАТ {poster.number}</p><h1>Выберите работу</h1><section className="grid">{poster.works.map(work=><a className="card" href={`/exhibition/shki2026/photo/${work.id}`} key={work.id}><div className="photo"><img src={work.image} alt={work.title}/></div><div className="caption"><div><h3>{work.title}</h3><p>{work.author}</p></div></div></a>)}</section></main>}
-function App(){const parts=location.pathname.split('/').filter(Boolean);const slug=decodeURIComponent(parts.at(-1)||'');const poster=parts.includes('poster')?posters.find(item=>item.number===slug):null;const work=works.find(x=>x.id===slug)||(slug==='schaste-v-prostom-2'?works.find(x=>x.id==='schaste-v-prostom'):null);if(poster)return <PosterPage poster={poster}/>;if(work)return <WorkPage work={work}/>;return <><header className="top"><a className="brand" href="/"><img className="brand-logo" src="/logo/logo.webp" alt=""/> ШКИ ЛЕГКО</a><a href="#about" className="top-link">О выставке <ArrowUpRight size={15}/></a></header><main><section className="intro"><h1>Выставка ШКИ<br/><em>«Легко.» 2026</em></h1><div className="intro-bottom"><p>Выставка работ студийцев<br/>Фото- и видеопроизводства.</p><a href="#posters" className="round-link" aria-label="Перейти к плакатам"><ArrowDown/></a></div></section><section id="posters" className="gallery-head"><div><p className="eyebrow">12 ПЛАКАТОВ · 2026</p><h2>Плакаты выставки</h2></div><span>{posters.length} плакатов <i>↘</i></span></section><section className="grid">{posters.map(poster=><a className="card" href={`/exhibition/shki2026/poster/${poster.number}`} key={poster.number}><div className="photo poster-card"><img src={poster.works[0].image} alt="" loading="lazy"/><span className="poster-number">{String(poster.number).padStart(2,'0')}</span><span className="open"><ArrowUpRight size={18}/></span></div><div className="caption"><div><h3>Плакат {poster.number}</h3><p>{poster.works.length} {poster.works.length===1?'работа':poster.works.length<5?'работы':'работ'}</p></div></div></a>)}</section><section className="about" id="about"><div><p className="eyebrow">О ВЫСТАВКЕ</p><h2>ШКИ ЛЕГКО</h2></div><p>Выставка работ студийцев Фото- и видеопроизводства. Названия и авторство указаны участниками выставки.</p></section></main><footer><a className="brand" href="/"><img className="brand-logo" src="/logo/logo.webp" alt=""/> ШКИ ЛЕГКО</a><span>Выставка · 2026</span></footer></>}
+const exhibitionPath = '/exhibition/shki2026';
+const catalog = '/#posters';
+const posterPath = (poster) => exhibitionPath + '/poster/' + poster.number;
+const workPath = (work) => exhibitionPath + '/photo/' + work.id;
+const countLabel = (count) => count === 1 ? '1 работа' : count + ' работы';
 
-createRoot(document.getElementById('root')).render(<App/>);
+function Header({ back }) {
+  return (
+    <header className="top frame">
+      <a className="brand" href="/">
+        <img src="/logo/logo.webp" alt="" width="34" height="34" />
+        ШКИ «Легко.»
+      </a>
+      {back ? <a href={back.href}>← {back.label}</a> : <a href={catalog}>К плакатам <ArrowDown size={16} aria-hidden="true" /></a>}
+    </header>
+  );
+}
+
+function PosterCard({ poster }) {
+  const first = poster.works[0];
+  return (
+    <a className="poster-card" href={posterPath(poster)}>
+      <div className="preview"><img src={first.image.replace('/photos/', '/previews/')} alt="" loading="lazy" decoding="async" /></div>
+      <div className="listing">
+        <span className="index">{poster.number.padStart(2, '0')}</span>
+        <div><h3>{poster.works.length === 1 ? first.title : 'Плакат ' + poster.number}</h3>
+          <p>{poster.works.length === 1 ? first.author : countLabel(poster.works.length)}</p></div>
+        <ArrowUpRight size={20} aria-hidden="true" />
+      </div>
+    </a>
+  );
+}
+
+function HomePage() {
+  const opening = posters[0];
+  const featured = opening.works[0];
+  return (
+    <>
+      <Header />
+      <main className="frame">
+        <section className="intro" aria-labelledby="exhibition-title">
+          <div className="intro-line"><p>Выставка Школы креативных индустрий</p><span className="index">2026</span></div>
+          <h1 id="exhibition-title">Легко<span>.</span></h1>
+          <p className="intro-copy">Выставка работ студийцев<br />Фото- и видеопроизводства.</p>
+          <a className="featured" href={posterPath(opening)}>
+            <img src={featured.image} alt="" fetchPriority="high" />
+            <div className="listing"><span className="index">01</span><div><h2>{featured.title}</h2><p>{featured.author}</p></div><ArrowUpRight size={20} aria-hidden="true" /></div>
+          </a>
+        </section>
+        <section id="posters" aria-labelledby="posters-title">
+          <div className="section-heading"><h2 id="posters-title">Плакаты выставки</h2><span className="index">{posters.length} плакатов</span></div>
+          <div className="poster-grid">{posters.map((poster) => <PosterCard key={poster.number} poster={poster} />)}</div>
+        </section>
+      </main>
+      <footer className="frame"><span>ШКИ «Легко.»</span><span>2026</span></footer>
+    </>
+  );
+}
+
+function WorkPage({ work, poster, fromPoster = false }) {
+  const images = work.images ?? [work.image];
+  const back = poster && poster.works.length > 1 && !fromPoster
+    ? { href: posterPath(poster), label: 'Плакат ' + poster.number }
+    : { href: catalog, label: 'Все плакаты' };
+  return (
+    <>
+      <Header back={back} />
+      <main className="frame detail">
+        <header className="work-info">
+          {poster && <p className="index">Плакат {poster.number} / {work.year}</p>}
+          <h1>{work.title}</h1>
+          <p className="byline">{work.author}</p>
+          {work.note && <p>{work.note}</p>}
+          {work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
+        </header>
+        <div className="work-images">
+          {images.map((image, index) => (
+            <figure key={image}><img src={image} alt={images.length === 1 ? work.title : work.title + ' — фото ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} /></figure>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
+
+function PosterPage({ poster }) {
+  if (poster.works.length === 1) return <WorkPage work={poster.works[0]} poster={poster} fromPoster />;
+  return (
+    <>
+      <Header back={{ href: catalog, label: 'Все плакаты' }} />
+      <main className="frame poster-page">
+        <div className="section-heading"><h1>Плакат {poster.number}</h1><span className="index">{countLabel(poster.works.length)}</span></div>
+        <div className="work-grid">
+          {poster.works.map((work) => (
+            <a key={work.id} href={workPath(work)} className="work-link">
+              <div className="preview"><img src={work.image} alt="" decoding="async" /></div>
+              <div className="listing"><div><h2>{work.title}</h2><p>{work.author}</p></div><ArrowUpRight size={20} aria-hidden="true" /></div>
+            </a>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
+
+function App() {
+  const parts = location.pathname.split('/').filter(Boolean);
+  const slug = parts.at(-1);
+  const poster = parts.includes('poster') && posters.find((item) => item.number === slug);
+  if (poster) return <PosterPage poster={poster} />;
+  const workId = slug === 'schaste-v-prostom-2' ? 'schaste-v-prostom' : slug;
+  const work = works.find((item) => item.id === workId);
+  if (work) return <WorkPage work={work} poster={posters.find((item) => item.workIds.includes(workId))} />;
+  return <HomePage />;
+}
+
+createRoot(document.getElementById('root')).render(<App />);
