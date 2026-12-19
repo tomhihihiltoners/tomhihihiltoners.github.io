@@ -12,13 +12,13 @@ const works = [
   {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp'},
   {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp'},
   {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
-  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp'},
-  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp'},
-  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',telegram:'https://t.me/unkai_jpg'},
-  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',telegram:'https://t.me/unkai_jpg'},
-  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp'},
+  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:'Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом.'},
+  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:'Однажды я пошёл гулять и захотел сделать красивый и необычный кадр. Для этого я начал забираться в разные места и наткнулся на эту фотографию.'},
+  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',note:'Эксперимент со вспышкой на прогулке в центре холодным зимним вечером.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
+  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',note:'Эксперимент со вспышкой после занятия.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
+  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:'Когда мы поехали в Саратов, решили сделать необычную постановочную фотографию. Вот что получилось.'},
   {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',telegram:'https://t.me/njka_jpg'},
-  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp'},
+  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:'Даже самый тёмный переход может стать лучшим укрытием от сильного дождя, ведь мы вместе.'},
   {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp'},
   {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',telegram:'https://t.me/njka_jpg'},
   {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',telegram:'https://t.me/njka_jpg'},
@@ -107,7 +107,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
           <h1>{work.title}</h1>
           <p className="byline">{work.author}</p>
           {work.note && <p>{work.note}</p>}
-          {work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {work.portfolio ? <a className="author-link" href={work.portfolio} target="_blank" rel="noreferrer">Посмотреть портфолио <ArrowUpRight size={16} aria-hidden="true" /></a> : work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
         </header>
         <div className="work-images">
           {images.map((image, index) => (
