@@ -28,8 +28,8 @@ img { display: block; width: 100%; }
   gap: 12px;
   font-size: .85rem;
 }
-.top { border-bottom: 1px solid var(--line); }
-footer { border-top: 1px solid var(--line); color: var(--muted); }
+.top { border-bottom: 1px solid var(--line); letter-spacing: .025em; }
+footer { border-top: 1px solid var(--line); color: var(--muted); letter-spacing: .035em; }
 .brand, .top a, .author-link { display: inline-flex; align-items: center; gap: 8px; }
 .brand { font-weight: 600; }
 .brand img { width: 34px; object-fit: contain; }
@@ -58,8 +58,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
 }
 .listing > div { flex: 1; min-width: 0; }
 .listing svg { flex: none; align-self: center; color: var(--accent); }
-.listing h2, .listing h3 { font-size: 1rem; font-weight: 600; }
-.listing p { color: var(--muted); font-size: .85rem; margin-top: 3px; }
+.listing h2, .listing h3 { font-size: 1rem; font-weight: 600; letter-spacing: .015em; }
+.listing p { color: var(--muted); font-size: .85rem; letter-spacing: .025em; margin-top: 3px; }
 a:hover .listing h2, a:hover .listing h3 { color: var(--accent); }
 
 .section-heading {
