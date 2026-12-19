@@ -1,3 +1,4 @@
+@font-face { font-family: "PT Astra Serif"; src: url("/fonts/pt-astra-serif.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
 @import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=PT+Serif:ital@1&display=swap');
 
 :root {

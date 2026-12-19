@@ -77,7 +77,7 @@ function HomePage() {
         <section className="intro" aria-labelledby="exhibition-title">
           <div className="intro-line"><p>Выставка Школы креативных индустрий</p><span className="index">2026</span></div>
           <h1 id="exhibition-title">Легко<span>.</span></h1>
-          <p className="intro-copy">Выставка работ студийцев<br />Фото- и видеопроизводства.</p>
+          
           <a className="featured" href={posterPath(opening)}>
             <img src={featured.image} alt="" fetchPriority="high" />
             <div className="listing"><span className="index">01</span><div><h2>{featured.title}</h2><p>{featured.author}</p></div><ArrowUpRight size={20} aria-hidden="true" /></div>
