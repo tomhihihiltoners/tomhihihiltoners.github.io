@@ -4,26 +4,26 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
-  {id:'pulse',title:'Пульс большого города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:'Игрался с выдержкой.',telegram:'https://t.me/vantuzphoto'},
-  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:'Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна.',telegram:'https://t.me/njka_jpg'},
-  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:'Искал тот самый лучик света в этой темноте.',telegram:'https://t.me/vantuzphoto'},
-  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',note:'Ловил момент тишины и спокойствия.',telegram:'https://t.me/vantuzphoto'},
-  {id:'bez-alternativy',title:'Без альтернативы',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',note:'Смотрел вдаль и пытался понять, куда двигаться дальше.',telegram:'https://t.me/vantuzphoto'},
-  {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp'},
-  {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp'},
+  {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',telegram:'https://t.me/vantuzphoto',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
+  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',telegram:'https://t.me/njka_jpg',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
+  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',telegram:'https://t.me/vantuzphoto',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
+  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',telegram:'https://t.me/vantuzphoto',note:"Поймал синицу в сосновом лесу, пока она на секунду замерла на ветке. Снимал на открытой диафрагме, чтобы отделить птицу от пестрого фона и собрать свет в мягкое боке."},
+  {id:'bez-alternativy',title:'Без альтернатив',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',telegram:'https://t.me/vantuzphoto',note:"Изгиб железнодорожных путей, уходящий в глубь осеннего леса. Пасмурный свет убрал резкие тени и вытянул на первый план четкую геометрию рельсов на фоне приглушенной природы."},
+  {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp',note:"люди часто пытаются увидеть в себе что-то большее, и сильно занижают свою самооценку, не видя своей уникальности, ведь пешка тоже прекрасная фигура. Эта фотография показывает что нужно ценить себя таким, какой ты есть."},
+  {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp',note:"человек может быть красивым, а характер у него может быть плохим и грубым. Эта идея у меня родилась тогда когда я смотрел обычный референс в интернете."},
   {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
-  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:'Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом.'},
-  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:'Однажды я пошёл гулять и захотел сделать красивый и необычный кадр. Для этого я начал забираться в разные места и наткнулся на эту фотографию.'},
-  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',note:'Эксперимент со вспышкой на прогулке в центре холодным зимним вечером.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
-  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',note:'Эксперимент со вспышкой после занятия.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
-  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:'Когда мы поехали в Саратов, решили сделать необычную постановочную фотографию. Вот что получилось.'},
-  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',note:'Весь вечер ждала, когда гроза попадёт в кадр именно так, как мне хотелось.',telegram:'https://t.me/njka_jpg'},
-  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:'Даже самый тёмный переход может стать лучшим укрытием от сильного дождя, ведь мы вместе.'},
+  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:"Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом."},
+  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:"Глядя на эти заросли, легко забыть, что это город."},
+  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой на прогулке в центре холодным зимним вечером."},
+  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой после занятия."},
+  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:"У каждого свой уникальный путь."},
+  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',telegram:'https://t.me/njka_jpg',note:"Хотелось показать непредсказуемость, ощущение хаоса и беспокойства неба."},
+  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:"Даже самый темный переход может стать самым лучшим укрытием от сильного дождя, ведь мы вместе."},
   {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp'},
-  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',note:'Показалось, что облака спустились прямо в лес.',telegram:'https://t.me/njka_jpg'},
-  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',note:'Почему-то зацепило, как подъёмники теряются среди гор. У каждого из них свой путь — наверное, в этом что-то есть.',telegram:'https://t.me/njka_jpg'},
+  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',telegram:'https://t.me/njka_jpg',note:"Изменчивость и мимолетность природных явлений, которые мы редко замечаем."},
+  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',telegram:'https://t.me/njka_jpg',note:"Ощущение отстраненности и свободы, красота простого момента."},
   {id:'ozhidanie',title:'Ожидание',author:'Череменина Анна',year:'2026',image:'/photos/ozhidanie.webp'},
-  {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp']}
+  {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp'],note:"Мгновения, в которых жизнь не требует ничего большего."}
 ];
 
 const posters = [
@@ -68,8 +68,6 @@ function PosterCard({ poster }) {
 }
 
 function HomePage() {
-  const opening = posters[0];
-  const featured = opening.works[0];
   return (
     <>
       <Header />
@@ -77,11 +75,6 @@ function HomePage() {
         <section className="intro" aria-labelledby="exhibition-title">
           <div className="intro-line"><p>Выставка Школы креативных индустрий</p><span className="index">2026</span></div>
           <h1 id="exhibition-title">Легко<span>.</span></h1>
-          
-          <a className="featured" href={posterPath(opening)}>
-            <img src={featured.image} alt="" fetchPriority="high" />
-            <div className="listing"><span className="index">01</span><div><h2>{featured.title}</h2><p>{featured.author}</p></div><ArrowUpRight size={20} aria-hidden="true" /></div>
-          </a>
         </section>
         <section id="posters" aria-labelledby="posters-title">
           <div className="section-heading"><h2 id="posters-title">Плакаты выставки</h2><span className="index">{posters.length} плакатов</span></div>
@@ -91,6 +84,49 @@ function HomePage() {
       <footer className="frame"><span>ШКИ «Легко.»</span><span>2026</span></footer>
     </>
   );
+}
+
+function FeedbackForm({ work }) {
+  const [busy, setBusy] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
+  const [error, setError] = React.useState('');
+  const inputId = React.useId();
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const message = String(new FormData(form).get('message') || '').trim();
+    if (busy) return;
+    if (message.length < 3) { setError('Напишите хотя бы 3 символа.'); return; }
+    setBusy(true);
+    setError('');
+    try {
+      const base = import.meta.env.VITE_FEEDBACK_API_URL || 'https://macgateway.tail6f1679.ts.net';
+      const response = await fetch(base + '/api/wishes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workId: work.id, message }),
+        signal: AbortSignal.timeout(25000)
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || 'Не удалось отправить отклик.');
+      setSent(true);
+      form.reset();
+    } catch (failure) {
+      setError(failure instanceof TypeError || failure.name === 'TimeoutError'
+        ? 'Сервис временно недоступен. Попробуйте позже.'
+        : failure.message || 'Не удалось отправить отклик.');
+    } finally { setBusy(false); }
+  }
+  return <section className="feedback" aria-labelledby={inputId + '-title'}>
+    <h2 id={inputId + '-title'}>Оставить отклик автору</h2>
+    {sent ? <p role="status">Спасибо! Отклик доставлен автору в Telegram.</p> :
+      <form onSubmit={submit}>
+        <label htmlFor={inputId}>Ваше впечатление</label>
+        <textarea id={inputId} name="message" placeholder="Что вам запомнилось в этой работе?" minLength={3} maxLength={1000} required disabled={busy} />
+        <small>До 1000 символов. Отклик придёт автору в Telegram и не появится на сайте.</small>
+        <button type="submit" disabled={busy}>{busy ? 'Отправляем…' : 'Отправить отклик'}</button>
+        {error && <p className="feedback-error" role="alert">{error}</p>}
+      </form>}
+  </section>;
 }
 
 function WorkPage({ work, poster, fromPoster = false }) {
@@ -108,6 +144,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
           <p className="byline">{work.author}</p>
           {work.note && <p>{work.note}</p>}
           {work.portfolio ? <a className="author-link" href={work.portfolio} target="_blank" rel="noreferrer">Посмотреть портфолио <ArrowUpRight size={16} aria-hidden="true" /></a> : work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          <FeedbackForm key={work.id} work={work} />
         </header>
         <div className="work-images">
           {images.map((image, index) => (
