@@ -1,0 +1,30 @@
+[Unit]
+Description=Exhibition Telegram feedback
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=exhibition-feedback
+Group=exhibition-feedback
+WorkingDirectory=/opt/exhibition-feedback
+EnvironmentFile=/etc/exhibition-feedback/environment
+ExecStart=/usr/bin/python3 /opt/exhibition-feedback/server.py
+Restart=always
+RestartSec=10
+StateDirectory=exhibition-feedback
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+MemoryMax=128M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

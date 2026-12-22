@@ -93,6 +93,49 @@ function HomePage() {
   );
 }
 
+function FeedbackForm({ work }) {
+  const [busy, setBusy] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
+  const [error, setError] = React.useState('');
+  const inputId = React.useId();
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const message = String(new FormData(form).get('message') || '').trim();
+    if (busy) return;
+    if (message.length < 3) { setError('Напишите хотя бы 3 символа.'); return; }
+    setBusy(true);
+    setError('');
+    try {
+      const base = import.meta.env.VITE_FEEDBACK_API_URL || 'https://macgateway.tail6f1679.ts.net';
+      const response = await fetch(base + '/api/wishes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workId: work.id, message }),
+        signal: AbortSignal.timeout(25000)
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || 'Не удалось отправить отклик.');
+      setSent(true);
+      form.reset();
+    } catch (failure) {
+      setError(failure instanceof TypeError || failure.name === 'TimeoutError'
+        ? 'Сервис временно недоступен. Попробуйте позже.'
+        : failure.message || 'Не удалось отправить отклик.');
+    } finally { setBusy(false); }
+  }
+  return <section className="feedback" aria-labelledby={inputId + '-title'}>
+    <h2 id={inputId + '-title'}>Оставить отклик автору</h2>
+    {sent ? <p role="status">Спасибо! Отклик доставлен автору в Telegram.</p> :
+      <form onSubmit={submit}>
+        <label htmlFor={inputId}>Ваше впечатление</label>
+        <textarea id={inputId} name="message" placeholder="Что вам запомнилось в этой работе?" minLength={3} maxLength={1000} required disabled={busy} />
+        <small>До 1000 символов. Отклик придёт автору в Telegram и не появится на сайте.</small>
+        <button type="submit" disabled={busy}>{busy ? 'Отправляем…' : 'Отправить отклик'}</button>
+        {error && <p className="feedback-error" role="alert">{error}</p>}
+      </form>}
+  </section>;
+}
+
 function WorkPage({ work, poster, fromPoster = false }) {
   const images = work.images ?? [work.image];
   const back = poster && poster.works.length > 1 && !fromPoster
@@ -108,6 +151,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
           <p className="byline">{work.author}</p>
           {work.note && <p>{work.note}</p>}
           {work.portfolio ? <a className="author-link" href={work.portfolio} target="_blank" rel="noreferrer">Посмотреть портфолио <ArrowUpRight size={16} aria-hidden="true" /></a> : work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          <FeedbackForm key={work.id} work={work} />
         </header>
         <div className="work-images">
           {images.map((image, index) => (
