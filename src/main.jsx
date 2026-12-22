@@ -4,26 +4,26 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
-  {id:'pulse',title:'Пульс большого города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:'Игрался с выдержкой.',telegram:'https://t.me/vantuzphoto'},
-  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:'Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна.',telegram:'https://t.me/njka_jpg'},
-  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:'Искал тот самый лучик света в этой темноте.',telegram:'https://t.me/vantuzphoto'},
-  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',note:'Ловил момент тишины и спокойствия.',telegram:'https://t.me/vantuzphoto'},
-  {id:'bez-alternativy',title:'Без альтернативы',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',note:'Смотрел вдаль и пытался понять, куда двигаться дальше.',telegram:'https://t.me/vantuzphoto'},
+  {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',telegram:'https://t.me/vantuzphoto',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
+  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',telegram:'https://t.me/njka_jpg',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
+  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',telegram:'https://t.me/vantuzphoto',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
+  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',telegram:'https://t.me/vantuzphoto',note:"Поймал синицу в сосновом лесу, пока она на секунду замерла на ветке. Снимал на открытой диафрагме, чтобы отделить птицу от пестрого фона и собрать свет в мягкое боке."},
+  {id:'bez-alternativy',title:'Без альтернатив',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',telegram:'https://t.me/vantuzphoto',note:"Изгиб железнодорожных путей, уходящий в глубь осеннего леса. Пасмурный свет убрал резкие тени и вытянул на первый план четкую геометрию рельсов на фоне приглушенной природы."},
   {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp'},
   {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp'},
   {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
-  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:'Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом.'},
-  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:'Однажды я пошёл гулять и захотел сделать красивый и необычный кадр. Для этого я начал забираться в разные места и наткнулся на эту фотографию.'},
-  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',note:'Эксперимент со вспышкой на прогулке в центре холодным зимним вечером.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
-  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',note:'Эксперимент со вспышкой после занятия.',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/'},
-  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:'Когда мы поехали в Саратов, решили сделать необычную постановочную фотографию. Вот что получилось.'},
-  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',note:'Весь вечер ждала, когда гроза попадёт в кадр именно так, как мне хотелось.',telegram:'https://t.me/njka_jpg'},
-  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:'Даже самый тёмный переход может стать лучшим укрытием от сильного дождя, ведь мы вместе.'},
+  {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:"Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом."},
+  {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:"Глядя на эти заросли, легко забыть, что это город."},
+  {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой на прогулке в центре холодным зимним вечером."},
+  {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой после занятия."},
+  {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:"У каждого свой уникальный путь."},
+  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',telegram:'https://t.me/njka_jpg',note:"Хотелось показать непредсказуемость, ощущение хаоса и беспокойства неба."},
+  {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:"Даже самый темный переход может стать самым лучшим укрытием от сильного дождя, ведь мы вместе."},
   {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp'},
-  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',note:'Показалось, что облака спустились прямо в лес.',telegram:'https://t.me/njka_jpg'},
-  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',note:'Почему-то зацепило, как подъёмники теряются среди гор. У каждого из них свой путь — наверное, в этом что-то есть.',telegram:'https://t.me/njka_jpg'},
+  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',telegram:'https://t.me/njka_jpg',note:"Изменчивость и мимолетность природных явлений, которые мы редко замечаем."},
+  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',telegram:'https://t.me/njka_jpg',note:"Ощущение отстраненности и свободы, красота простого момента."},
   {id:'ozhidanie',title:'Ожидание',author:'Череменина Анна',year:'2026',image:'/photos/ozhidanie.webp'},
-  {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp']}
+  {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp'],note:"Мгновения, в которых жизнь не требует ничего большего."}
 ];
 
 const posters = [
