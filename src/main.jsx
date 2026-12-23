@@ -12,7 +12,7 @@ const works = [
   {id:'bez-alternativy',title:'Без альтернатив',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',note:"Изгиб железнодорожных путей, уходящий в глубь осеннего леса. Пасмурный свет убрал резкие тени и вытянул на первый план четкую геометрию рельсов на фоне приглушенной природы."},
   {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp',note:"В стремлении стать кем-то большим люди порой недооценивают себя и не замечают собственной уникальности. Но даже пешка прекрасна по-своему. Эта фотография напоминает о том, как важно ценить себя таким, какой ты есть."},
   {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp',note:"За красивой внешностью могут скрываться грубость и дурной характер. Эта мысль возникла у меня, когда я рассматривал один из референсов в интернете, и стала основой фотографии."},
-  {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
+  {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp',note:"Повторяющиеся линии замыкают пространство в круг. Взгляд движется по нему, снова возвращаясь к началу, словно мысль, от которой невозможно отвлечься"},
   {id:'zazerkalie-ritma',title:'Зазеркалье ритма',author:'Саттарова Руслана',year:'2026',image:'/photos/zazerkalye.webp',note:"Чаще всего мы не смотрим на лица прохожих, но именно лужи помогают взглянуть на мир под другим углом."},
   {id:'luch-sveta',title:'Луч света',author:'Терешев Артем',year:'2026',image:'/photos/luch.webp',note:"Глядя на эти заросли, легко забыть, что это город."},
   {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой на прогулке в центре холодным зимним вечером."},
@@ -20,10 +20,10 @@ const works = [
   {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:"У каждого свой уникальный путь."},
   {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',note:"Хотелось показать непредсказуемость, ощущение хаоса и беспокойства неба."},
   {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:"Даже самый темный переход может стать самым лучшим укрытием от сильного дождя, ведь мы вместе."},
-  {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp'},
+  {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp',note:"Руки указывают в разные стороны, но сам человек остаётся на месте. Иногда проще задать направление другим, чем выбрать собственный путь."},
   {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',note:"Изменчивость и мимолетность природных явлений, которые мы редко замечаем."},
   {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',note:"Ощущение отстраненности и свободы, красота простого момента."},
-  {id:'ozhidanie',title:'Ожидание',author:'Череменина Анна',year:'2026',image:'/photos/ozhidanie.webp'},
+  {id:'ozhidanie',title:'Ожидание',author:'Череменина Алиса',year:'2026',image:'/photos/ozhidanie.webp'},
   {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp'],note:"Мгновения, в которых жизнь не требует ничего большего."}
 ];
 
