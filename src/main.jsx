@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
-  {id:'litsa',title:'Лица',author:'Алиса Белоусова',year:'2026'},
+  {id:'litsa',title:'Лица',author:'Алиса Белоусова',year:'2026',image:'/photos/litsa-1.webp',images:['/photos/litsa-1.webp','/photos/litsa-2.webp','/photos/litsa-3.webp']},
   {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
   {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
   {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
