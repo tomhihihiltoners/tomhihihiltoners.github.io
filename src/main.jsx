@@ -150,7 +150,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
         <div className="work-images">
           {!images.length && <div className="photo-pending">Фотографии скоро появятся</div>}
           {images.map((image, index) => (
-            <figure key={image}><img src={image} alt={images.length === 1 ? work.title : work.title + ' — фото ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} /></figure>
+            <figure key={image}><img src={image} alt={images.length === 1 ? work.title : work.title + ' — фото ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} onError={(event) => { event.currentTarget.closest('figure')?.classList.add('image-missing'); }} /><figcaption>Изображение временно недоступно</figcaption></figure>
           ))}
         </div>
       </main>
