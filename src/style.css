@@ -163,3 +163,5 @@ footer { min-height: 80px; font-size: .75rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.photo-pending { min-height: 260px; height: 100%; display: grid; place-items: center; padding: 28px; background: #171717; color: var(--muted); font-size: 14px; text-align: center; }

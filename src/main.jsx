@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
+  {id:'litsa',title:'Лица',author:'Алиса Белоусова',year:'2026'},
   {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
   {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
   {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
@@ -31,7 +32,7 @@ const posters = [
   ['4',['hod-korolevy','matrica-doriana-greya','zakoltsovannost']],['5',['zazerkalie-ritma','luch-sveta']],
   ['6',['klassika']],['7',['legko']],['8',['tochka-peresecheniya']],['9',['pod-napryazheniem']],
   ['10',['skovannye-odnoy-tsepyu','regulirovshchik']],
-  ['11',['esli-tebya-net','vyshe-privychnogo','ozhidanie']],['12',['schaste-v-prostom']]
+  ['11',['esli-tebya-net','vyshe-privychnogo','ozhidanie']],['12',['schaste-v-prostom']],['13',['litsa']]
 ].map(([number,workIds])=>({number,workIds,works:workIds.map(id=>works.find(work=>work.id===id))}));
 
 const exhibitionPath = '/exhibition/shki2026';
@@ -56,7 +57,7 @@ function PosterCard({ poster }) {
   const first = poster.works[0];
   return (
     <a className="poster-card" href={posterPath(poster)}>
-      <div className="preview"><img src={first.image.replace('/photos/', '/previews/')} alt="" loading="lazy" decoding="async" /></div>
+      <div className="preview">{first.image ? <img src={first.image.replace('/photos/', '/previews/')} alt="" loading="lazy" decoding="async" /> : <div className="photo-pending">Фотографии скоро появятся</div>}</div>
       <div className="listing">
         <span className="index">{poster.number.padStart(2, '0')}</span>
         <div><h3>{poster.works.length === 1 ? first.title : 'Плакат ' + poster.number}</h3>
@@ -130,7 +131,7 @@ function FeedbackForm({ work }) {
 }
 
 function WorkPage({ work, poster, fromPoster = false }) {
-  const images = work.images ?? [work.image];
+  const images = work.images ?? (work.image ? [work.image] : []);
   const back = poster && poster.works.length > 1 && !fromPoster
     ? { href: posterPath(poster), label: 'Плакат ' + poster.number }
     : { href: catalog, label: 'Все плакаты' };
@@ -147,6 +148,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
           <FeedbackForm key={work.id} work={work} />
         </header>
         <div className="work-images">
+          {!images.length && <div className="photo-pending">Фотографии скоро появятся</div>}
           {images.map((image, index) => (
             <figure key={image}><img src={image} alt={images.length === 1 ? work.title : work.title + ' — фото ' + (index + 1)} loading={index === 0 ? 'eager' : 'lazy'} /></figure>
           ))}
