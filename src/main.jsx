@@ -4,11 +4,11 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './style.css';
 
 const works = [
-  {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',telegram:'https://t.me/vantuzphoto',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
-  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',telegram:'https://t.me/njka_jpg',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
-  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',telegram:'https://t.me/vantuzphoto',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
-  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',telegram:'https://t.me/vantuzphoto',note:"Поймал синицу в сосновом лесу, пока она на секунду замерла на ветке. Снимал на открытой диафрагме, чтобы отделить птицу от пестрого фона и собрать свет в мягкое боке."},
-  {id:'bez-alternativy',title:'Без альтернатив',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',telegram:'https://t.me/vantuzphoto',note:"Изгиб железнодорожных путей, уходящий в глубь осеннего леса. Пасмурный свет убрал резкие тени и вытянул на первый план четкую геометрию рельсов на фоне приглушенной природы."},
+  {id:'pulse',title:'Пульс города',author:'Иван Циулин',year:'2026',image:'/photos/pulse.webp',note:"Эксперимент с длинной выдержкой и движением камеры в темноте. Огни фонарей превратились в резкие светящиеся линии, которые складываются в хаотичную графику на черном фоне."},
+  {id:'rassvet',title:'Рассвет',author:'Дедова Николь',year:'2026',image:'/photos/rassvet.webp',note:"Обычное утро, пока вся комната вдруг не стала красной. Ради такого вида стоило задержаться у окна."},
+  {id:'portal',title:'Портал',author:'Иван Циулин',year:'2026',image:'/photos/portal.webp',note:"Темный хвойный лес и узкая тропинка, которая выводит прямо к просвету между деревьями. Весь кадр держится на контрасте глубоких теней и резкого пятна солнца в конце пути."},
+  {id:'modnica',title:'Модница',author:'Иван Циулин',year:'2026',image:'/photos/modnica.webp',note:"Поймал синицу в сосновом лесу, пока она на секунду замерла на ветке. Снимал на открытой диафрагме, чтобы отделить птицу от пестрого фона и собрать свет в мягкое боке."},
+  {id:'bez-alternativy',title:'Без альтернатив',author:'Иван Циулин',year:'2026',image:'/photos/bezalt.webp',note:"Изгиб железнодорожных путей, уходящий в глубь осеннего леса. Пасмурный свет убрал резкие тени и вытянул на первый план четкую геометрию рельсов на фоне приглушенной природы."},
   {id:'hod-korolevy',title:'Ход королевы',author:'Панасенко Василиса',year:'2026',image:'/photos/hod.webp',note:"В стремлении стать кем-то большим люди порой недооценивают себя и не замечают собственной уникальности. Но даже пешка прекрасна по-своему. Эта фотография напоминает о том, как важно ценить себя таким, какой ты есть."},
   {id:'matrica-doriana-greya',title:'Матрица от Дориана Грея',author:'Кулабухов Роман',year:'2026',image:'/photos/matrica.webp',note:"За красивой внешностью могут скрываться грубость и дурной характер. Эта мысль возникла у меня, когда я рассматривал один из референсов в интернете, и стала основой фотографии."},
   {id:'zakoltsovannost',title:'Закольцованность',author:'Тарасова Варвара',year:'2026',image:'/photos/kolco.webp'},
@@ -17,11 +17,11 @@ const works = [
   {id:'klassika',title:'Классика',author:'Люльков Федор',year:'2026',image:'/photos/culture.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой на прогулке в центре холодным зимним вечером."},
   {id:'legko',title:'Легко',author:'Люльков Федор',year:'2026',image:'/photos/legko.webp',portfolio:'https://unkaiph.vigbo.gallery/gallery/portfolio/',note:"Эксперимент со вспышкой после занятия."},
   {id:'tochka-peresecheniya',title:'Точка пересечения',author:'Терешев Артем',year:'2026',image:'/photos/tochka.webp',note:"У каждого свой уникальный путь."},
-  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',telegram:'https://t.me/njka_jpg',note:"Хотелось показать непредсказуемость, ощущение хаоса и беспокойства неба."},
+  {id:'pod-napryazheniem',title:'Под напряжением',author:'Дедова Николь',year:'2026',image:'/photos/podnapryazheniem.webp',note:"Хотелось показать непредсказуемость, ощущение хаоса и беспокойства неба."},
   {id:'skovannye-odnoy-tsepyu',title:'Скованные одной цепью',author:'Саттарова Руслана',year:'2026',image:'/photos/cep.webp',note:"Даже самый темный переход может стать самым лучшим укрытием от сильного дождя, ведь мы вместе."},
   {id:'regulirovshchik',title:'Регулировщик',author:'Золенко Виктория',year:'2026',image:'/photos/reg.webp'},
-  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',telegram:'https://t.me/njka_jpg',note:"Изменчивость и мимолетность природных явлений, которые мы редко замечаем."},
-  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',telegram:'https://t.me/njka_jpg',note:"Ощущение отстраненности и свободы, красота простого момента."},
+  {id:'esli-tebya-net',title:'Если тебя нет, то и меня нет',author:'Дедова Николь',year:'2026',image:'/photos/esli.webp',note:"Изменчивость и мимолетность природных явлений, которые мы редко замечаем."},
+  {id:'vyshe-privychnogo',title:'Выше привычного',author:'Дедова Николь',year:'2026',image:'/photos/vyshe.webp',note:"Ощущение отстраненности и свободы, красота простого момента."},
   {id:'ozhidanie',title:'Ожидание',author:'Череменина Анна',year:'2026',image:'/photos/ozhidanie.webp'},
   {id:'schaste-v-prostom',title:'Счастье в простом',author:'Окунева София',year:'2026',image:'/photos/schaste1.webp',images:['/photos/schaste1.webp','/photos/schaste2.webp'],note:"Мгновения, в которых жизнь не требует ничего большего."}
 ];
@@ -143,7 +143,7 @@ function WorkPage({ work, poster, fromPoster = false }) {
           <h1>{work.title}</h1>
           <p className="byline">{work.author}</p>
           {work.note && <p>{work.note}</p>}
-          {work.portfolio ? <a className="author-link" href={work.portfolio} target="_blank" rel="noreferrer">Посмотреть портфолио <ArrowUpRight size={16} aria-hidden="true" /></a> : work.telegram && <a className="author-link" href={work.telegram} target="_blank" rel="noreferrer">Канал автора <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {work.portfolio && <a className="author-link" href={work.portfolio} target="_blank" rel="noreferrer">Посмотреть портфолио <ArrowUpRight size={16} aria-hidden="true" /></a>}
           <FeedbackForm key={work.id} work={work} />
         </header>
         <div className="work-images">
